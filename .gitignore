@@ -1,0 +1,6 @@
+*.apk
+*.keystore
+*.jks
+morphe-data/
+*.tmp
+*.log
