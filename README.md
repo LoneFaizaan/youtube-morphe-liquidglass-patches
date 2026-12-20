@@ -74,6 +74,32 @@ Open **YouTube → You → Settings (gear) → Morphe**:
 
 ---
 
+## Source Code & Building
+
+All custom patch source code is included in this repository:
+
+- [`shorts-seekbar-patch/`](shorts-seekbar-patch/) — Gradle project containing the Kotlin patches (`patches/src/main/kotlin/app/custom/patches/`) and Java Android extensions (`extensions/extension/src/main/java/app/custom/shortsseekbar/extension/`) for Liquid Glass, Shorts seekbar Y-axis positioning, and Shorts custom liked-heart photo.
+- [`scripts/merge_mpp.py`](scripts/merge_mpp.py) — merges the compiled custom `.mpp` with upstream [MorpheApp/morphe-patches](https://github.com/MorpheApp/morphe-patches) (`v2.6.0`) into one `.mpp` using Android SDK `d8`.
+
+To build from source (requires JDK 17+ and Android SDK build-tools with `d8`):
+
+```bash
+cd shorts-seekbar-patch
+./gradlew buildAndroid
+cd ..
+
+python scripts/merge_mpp.py \
+  --morphe path/to/patches-2.6.0.mpp \
+  --custom shorts-seekbar-patch/patches/build/libs/patches-1.0.0.mpp \
+  --out morphe-patches-all-in-one-2.6.0.mpp
+```
+
+> On Windows PowerShell, use `.\gradlew.bat buildAndroid` and put the `python` command on one line (or use backtick `` ` ``).
+
+Upstream Morphe Patches `2.6.0` source code is maintained at **[MorpheApp/morphe-patches](https://github.com/MorpheApp/morphe-patches)**.
+
+---
+
 ## Credits & License
 
 - Built on top of **[MorpheApp/morphe-patches](https://github.com/MorpheApp/morphe-patches)** (`v2.6.0`, `Patcher-Version: 2.9.0`).
