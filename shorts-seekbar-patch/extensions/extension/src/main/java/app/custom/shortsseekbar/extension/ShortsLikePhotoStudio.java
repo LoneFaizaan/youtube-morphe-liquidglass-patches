@@ -46,30 +46,30 @@ public final class ShortsLikePhotoStudio {
         }
         ShortsLikePhotoSettings.ensureLoaded(activity);
 
-        boolean uiDark = (activity.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        MorpheSettingsHelper.ThemeColors theme = MorpheSettingsHelper.resolveTheme(activity);
+        boolean uiDark = theme.isDark;
         DisplayMetrics dm = activity.getResources().getDisplayMetrics();
         float density = dm.density;
 
-        int sheetBg = uiDark ? 0xFF121418 : 0xFFF4F6FA;
-        int cardBg = uiDark ? 0xFF1C1F26 : 0xFFFFFFFF;
-        int titleColor = uiDark ? 0xFFF5F7FA : 0xFF12151B;
-        int subColor = uiDark ? 0xFF9EA6B5 : 0xFF5D6675;
-        int accent = 0xFFFF2D55;
-        int strokeColor = uiDark ? 0x1AFFFFFF : 0x12000000;
+        int sheetBg = theme.dialogBg;
+        int cardBg = theme.cardBg;
+        int titleColor = theme.titleColor;
+        int subColor = theme.subColor;
+        int accent = theme.accent;
+        int onAccent = theme.onAccent;
+        int strokeColor = theme.strokeColor;
 
         Dialog dialog = new Dialog(activity);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable rootBg = new GradientDrawable();
-        rootBg.setColor(sheetBg);
-        rootBg.setCornerRadius(dp(density, 26));
-        rootBg.setStroke(Math.max(1, Math.round(density)), strokeColor);
-        root.setBackground(rootBg);
-        int outerPad = Math.round(dp(density, 14));
-        root.setPadding(outerPad, Math.round(dp(density, 12)), outerPad, Math.round(dp(density, 12)));
+        root.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                sheetBg, dp(density, MorpheSettingsHelper.DIALOG_CORNER_DP),
+                Math.max(1, Math.round(density * 0.8f)), strokeColor
+        ));
+        int outerPad = Math.round(dp(density, 18));
+        root.setPadding(outerPad, Math.round(dp(density, 16)), outerPad, Math.round(dp(density, 18)));
 
         // Header
         LinearLayout header = new LinearLayout(activity);
@@ -114,28 +114,26 @@ public final class ShortsLikePhotoStudio {
         TextView pickBtn = new TextView(activity);
         pickBtn.setText(ShortsLikePhotoSettings.hasPhoto(activity) ? "Change photo / PNG" : "Pick photo / PNG");
         pickBtn.setGravity(Gravity.CENTER);
-        pickBtn.setTextColor(Color.WHITE);
+        pickBtn.setTextColor(onAccent);
         pickBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         pickBtn.setTypeface(Typeface.DEFAULT_BOLD);
         int bp = Math.round(dp(density, 11));
         pickBtn.setPadding(0, bp, 0, bp);
-        GradientDrawable pBg = new GradientDrawable();
-        pBg.setColor(accent);
-        pBg.setCornerRadius(dp(density, 16));
-        pickBtn.setBackground(pBg);
+        pickBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                accent, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
+        ));
         photoBtns.addView(pickBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.5f));
 
         TextView clearBtn = new TextView(activity);
         clearBtn.setText("Remove");
         clearBtn.setGravity(Gravity.CENTER);
-        clearBtn.setTextColor(titleColor);
+        clearBtn.setTextColor(theme.secondaryText);
         clearBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         clearBtn.setTypeface(Typeface.DEFAULT_BOLD);
         clearBtn.setPadding(0, bp, 0, bp);
-        GradientDrawable cBg = new GradientDrawable();
-        cBg.setColor(uiDark ? 0xFF272B35 : 0xFFE6EAF2);
-        cBg.setCornerRadius(dp(density, 16));
-        clearBtn.setBackground(cBg);
+        clearBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                theme.secondaryBg, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
+        ));
         clearBtn.setVisibility(ShortsLikePhotoSettings.hasPhoto(activity) ? View.VISIBLE : View.GONE);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.9f);
@@ -157,8 +155,8 @@ public final class ShortsLikePhotoStudio {
         TextView chipHeart = makeChip(activity, density, "Heart fill");
         TextView chipOrig = makeChip(activity, density, "Original PNG");
         Runnable syncChips = () -> {
-            styleChip(chipHeart, density, ShortsLikePhotoSettings.heartMask, uiDark, accent);
-            styleChip(chipOrig, density, !ShortsLikePhotoSettings.heartMask, uiDark, accent);
+            styleChip(chipHeart, density, ShortsLikePhotoSettings.heartMask, theme);
+            styleChip(chipOrig, density, !ShortsLikePhotoSettings.heartMask, theme);
         };
         chipHeart.setOnClickListener(v -> {
             ShortsLikePhotoSettings.heartMask = true;
@@ -297,15 +295,14 @@ public final class ShortsLikePhotoStudio {
         TextView doneBtn = new TextView(activity);
         doneBtn.setText("Done");
         doneBtn.setGravity(Gravity.CENTER);
-        doneBtn.setTextColor(Color.WHITE);
+        doneBtn.setTextColor(onAccent);
         doneBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         doneBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        int dpPad = Math.round(dp(density, 12));
+        int dpPad = Math.round(dp(density, 11));
         doneBtn.setPadding(0, dpPad, 0, dpPad);
-        GradientDrawable dBg = new GradientDrawable();
-        dBg.setColor(accent);
-        dBg.setCornerRadius(dp(density, 16));
-        doneBtn.setBackground(dBg);
+        doneBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                accent, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
+        ));
         doneBtn.setOnClickListener(v -> {
             ShortsLikePhotoSettings.saveAll();
             ShortsCustomLikePatch.invalidateAll();
@@ -326,9 +323,10 @@ public final class ShortsLikePhotoStudio {
         Window window = dialog.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            window.setLayout(Math.round(dm.widthPixels * 0.94f), Math.round(dm.heightPixels * 0.80f));
+            int width = Math.round(Math.min(dm.widthPixels, dm.heightPixels) * MorpheSettingsHelper.DIALOG_WIDTH_FRACTION);
+            window.setLayout(width, Math.round(dm.heightPixels * 0.80f));
             window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-            window.setDimAmount(0.45f);
+            window.setDimAmount(0.55f);
         }
         dialog.show();
     }
@@ -367,11 +365,7 @@ public final class ShortsLikePhotoStudio {
 
         Switch sw = new Switch(ctx);
         sw.setChecked(initial);
-        sw.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
-        sw.setTrackTintList(new ColorStateList(
-                new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{accent, LiquidGlassEngine.withAlpha(subColor, 0.35f)}
-        ));
+        MorpheSettingsHelper.applySwitchTheme(sw, MorpheSettingsHelper.resolveTheme(ctx));
         sw.setOnCheckedChangeListener((b, c) -> setter.set(c));
         row.setOnClickListener(v -> sw.setChecked(!sw.isChecked()));
         row.addView(sw);
@@ -390,18 +384,19 @@ public final class ShortsLikePhotoStudio {
         return tv;
     }
 
-    private static void styleChip(TextView tv, float density, boolean active, boolean dark, int accent) {
-        GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(dp(density, 999));
+    private static void styleChip(TextView tv, float density, boolean active, MorpheSettingsHelper.ThemeColors theme) {
         if (active) {
-            bg.setColor(accent);
-            tv.setTextColor(Color.WHITE);
+            tv.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                    theme.accent, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
+            ));
+            tv.setTextColor(theme.onAccent);
         } else {
-            bg.setColor(dark ? 0xFF1F232C : 0xFFFFFFFF);
-            bg.setStroke(Math.max(1, Math.round(density * 0.8f)), dark ? 0x22FFFFFF : 0x18000000);
-            tv.setTextColor(dark ? 0xFFE6EBF2 : 0xFF1E242E);
+            tv.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                    theme.secondaryBg, dp(density, MorpheSettingsHelper.PILL_CORNER_DP),
+                    Math.max(1, Math.round(density * 0.7f)), theme.strokeColor
+            ));
+            tv.setTextColor(theme.secondaryText);
         }
-        tv.setBackground(bg);
     }
 
     private static TextView makeSectionLabel(Context ctx, float density, String text, int color) {
@@ -418,11 +413,10 @@ public final class ShortsLikePhotoStudio {
     private static LinearLayout makeCard(Context ctx, float density, int bgColor, int strokeColor) {
         LinearLayout card = new LinearLayout(ctx);
         card.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(bgColor);
-        bg.setCornerRadius(dp(density, 20));
-        bg.setStroke(Math.max(1, Math.round(density * 0.8f)), strokeColor);
-        card.setBackground(bg);
+        card.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                bgColor, dp(density, MorpheSettingsHelper.CARD_CORNER_DP),
+                Math.max(1, Math.round(density * 0.7f)), strokeColor
+        ));
         return card;
     }
 

@@ -133,17 +133,28 @@ public final class ShortsSeekbarSettings {
             if (rootScreen.findPreference(KEY_SCREEN) != null) {
                 return;
             }
+            PreferenceScreen target = MorpheSettingsHelper.findPreferenceScreen(rootScreen, "morphe_shorts_player_screen");
+            if (target == null) {
+                target = MorpheSettingsHelper.findPreferenceScreen(rootScreen, "morphe_shorts_screen");
+            }
+            if (target == null) {
+                target = rootScreen;
+            }
             Preference entry = new Preference(activity);
             entry.setKey(KEY_SCREEN);
             entry.setTitle("Shorts seekbar");
             entry.setSummary(buildSummary());
-            entry.setOrder(-100);
             entry.setOnPreferenceClickListener(p -> {
                 SeekbarStudio.show(activity, () -> entry.setSummary(buildSummary()));
                 return true;
             });
-            rootScreen.addPreference(entry);
-        } catch (Throwable ignored) {
+            MorpheSettingsHelper.insertAfterOrFirst(
+                    target, entry,
+                    "morphe_shorts_download_action_button",
+                    "morphe_shorts_clear_screen_button"
+            );
+        } catch (Throwable t) {
+            android.util.Log.w("ShortsSeekbarSettings", "Failed injecting Shorts seekbar preference", t);
         }
     }
 

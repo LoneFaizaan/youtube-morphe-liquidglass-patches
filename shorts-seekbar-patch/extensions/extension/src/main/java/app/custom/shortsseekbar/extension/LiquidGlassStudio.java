@@ -60,29 +60,30 @@ public final class LiquidGlassStudio {
         }
         LiquidGlassSettings.ensureLoaded(activity);
 
-        boolean uiDark = (activity.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        MorpheSettingsHelper.ThemeColors theme = MorpheSettingsHelper.resolveTheme(activity);
+        boolean uiDark = theme.isDark;
         float density = activity.getResources().getDisplayMetrics().density;
 
-        int sheetBg = uiDark ? 0xFF121418 : 0xFFF4F6FA;
-        int cardBg = uiDark ? 0xFF1C1F26 : 0xFFFFFFFF;
-        int titleColor = uiDark ? 0xFFF5F7FA : 0xFF12151B;
-        int subColor = uiDark ? 0xFF9EA6B5 : 0xFF5D6675;
-        int accent = 0xFF0A84FF;
-        int strokeColor = uiDark ? 0x1AFFFFFF : 0x12000000;
+        int sheetBg = theme.dialogBg;
+        int cardBg = theme.cardBg;
+        int titleColor = theme.titleColor;
+        int subColor = theme.subColor;
+        int accent = theme.accent;
+        int onAccent = theme.onAccent;
+        int strokeColor = theme.strokeColor;
 
         Dialog dialog = new Dialog(activity);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable rootBg = new GradientDrawable();
-        rootBg.setColor(sheetBg);
-        rootBg.setCornerRadius(dp(density, 26));
-        rootBg.setStroke(Math.max(1, Math.round(density)), strokeColor);
+        GradientDrawable rootBg = MorpheSettingsHelper.makeRoundedRect(
+                sheetBg, dp(density, MorpheSettingsHelper.DIALOG_CORNER_DP),
+                Math.max(1, Math.round(density * 0.8f)), strokeColor
+        );
         root.setBackground(rootBg);
-        int outerPad = Math.round(dp(density, 14));
-        root.setPadding(outerPad, Math.round(dp(density, 12)), outerPad, Math.round(dp(density, 12)));
+        int outerPad = Math.round(dp(density, 18));
+        root.setPadding(outerPad, Math.round(dp(density, 16)), outerPad, Math.round(dp(density, 18)));
 
         // --- Header row ---
         LinearLayout header = new LinearLayout(activity);
@@ -179,14 +180,14 @@ public final class LiquidGlassStudio {
             btn.setTypeface(Typeface.DEFAULT_BOLD);
             int pv = Math.round(dp(density, 9));
             btn.setPadding(0, pv, 0, pv);
-            stylePresetChip(btn, density, false, uiDark, accent);
+            stylePresetChip(btn, density, false, theme);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             if (i > 0) lp.leftMargin = Math.round(dp(density, 6));
             btn.setOnClickListener(v -> {
                 LiquidGlassSettings.applyPreset(idx);
                 for (int j = 0; j < presetButtons.length; j++) {
-                    stylePresetChip(presetButtons[j], density, j == idx, uiDark, accent);
+                    stylePresetChip(presetButtons[j], density, j == idx, theme);
                 }
                 if (syncControlsHolder[0] != null) syncControlsHolder[0].run();
                 previewView.invalidate();
@@ -287,7 +288,7 @@ public final class LiquidGlassStudio {
         controls.addView(tabCard);
 
         TextView note = new TextView(activity);
-        note.setText("Tip: Turn on Glass navigation bar in Morphe → Navigation bar for the bottom bar.");
+        note.setText("Tip: Turn on Glass navigation bar above in Navigation bar for the bottom bar.");
         note.setTextColor(subColor);
         note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         note.setPadding(Math.round(dp(density, 6)), Math.round(dp(density, 10)),
@@ -329,19 +330,18 @@ public final class LiquidGlassStudio {
         TextView resetBtn = new TextView(activity);
         resetBtn.setText("Reset");
         resetBtn.setGravity(Gravity.CENTER);
-        resetBtn.setTextColor(titleColor);
+        resetBtn.setTextColor(theme.secondaryText);
         resetBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         resetBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        int bp = Math.round(dp(density, 12));
+        int bp = Math.round(dp(density, 11));
         resetBtn.setPadding(0, bp, 0, bp);
-        GradientDrawable resetBg = new GradientDrawable();
-        resetBg.setColor(uiDark ? 0xFF272B35 : 0xFFE6EAF2);
-        resetBg.setCornerRadius(dp(density, 16));
-        resetBtn.setBackground(resetBg);
+        resetBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                theme.secondaryBg, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
+        ));
         resetBtn.setOnClickListener(v -> {
             LiquidGlassSettings.resetDefaults();
             for (TextView pb : presetButtons) {
-                stylePresetChip(pb, density, false, uiDark, accent);
+                stylePresetChip(pb, density, false, theme);
             }
             syncControlsHolder[0].run();
             previewView.invalidate();
@@ -351,14 +351,13 @@ public final class LiquidGlassStudio {
         TextView doneBtn = new TextView(activity);
         doneBtn.setText("Done");
         doneBtn.setGravity(Gravity.CENTER);
-        doneBtn.setTextColor(Color.WHITE);
+        doneBtn.setTextColor(onAccent);
         doneBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         doneBtn.setTypeface(Typeface.DEFAULT_BOLD);
         doneBtn.setPadding(0, bp, 0, bp);
-        GradientDrawable doneBg = new GradientDrawable();
-        doneBg.setColor(accent);
-        doneBg.setCornerRadius(dp(density, 16));
-        doneBtn.setBackground(doneBg);
+        doneBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                accent, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
+        ));
         doneBtn.setOnClickListener(v -> {
             LiquidGlassSettings.saveAll();
             LiquidGlassSettings.notifyChanged();
@@ -383,11 +382,11 @@ public final class LiquidGlassStudio {
         if (window != null) {
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
             DisplayMetrics dm = activity.getResources().getDisplayMetrics();
-            int width = Math.round(dm.widthPixels * 0.94f);
-            int maxHeight = Math.round(dm.heightPixels * 0.88f);
+            int width = Math.round(Math.min(dm.widthPixels, dm.heightPixels) * MorpheSettingsHelper.DIALOG_WIDTH_FRACTION);
+            int maxHeight = Math.round(dm.heightPixels * 0.86f);
             window.setLayout(width, maxHeight);
             window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-            window.setDimAmount(0.45f);
+            window.setDimAmount(0.55f);
         }
         dialog.show();
     }
@@ -409,18 +408,19 @@ public final class LiquidGlassStudio {
         return tv;
     }
 
-    private static void stylePresetChip(TextView btn, float density, boolean active, boolean dark, int accent) {
-        GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(dp(density, 999));
+    private static void stylePresetChip(TextView btn, float density, boolean active, MorpheSettingsHelper.ThemeColors theme) {
         if (active) {
-            bg.setColor(accent);
-            btn.setTextColor(Color.WHITE);
+            btn.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                    theme.accent, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
+            ));
+            btn.setTextColor(theme.onAccent);
         } else {
-            bg.setColor(dark ? 0xFF1F232C : 0xFFFFFFFF);
-            bg.setStroke(Math.max(1, Math.round(density * 0.8f)), dark ? 0x22FFFFFF : 0x18000000);
-            btn.setTextColor(dark ? 0xFFE6EBF2 : 0xFF1E242E);
+            btn.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                    theme.secondaryBg, dp(density, MorpheSettingsHelper.PILL_CORNER_DP),
+                    Math.max(1, Math.round(density * 0.7f)), theme.strokeColor
+            ));
+            btn.setTextColor(theme.secondaryText);
         }
-        btn.setBackground(bg);
     }
 
     private static TextView makeSectionLabel(Context ctx, float density, String text, int color) {
@@ -437,10 +437,10 @@ public final class LiquidGlassStudio {
     private static LinearLayout makeCard(Context ctx, float density, int bgColor, int strokeColor) {
         LinearLayout card = new LinearLayout(ctx);
         card.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(bgColor);
-        bg.setCornerRadius(dp(density, 20));
-        bg.setStroke(Math.max(1, Math.round(density * 0.8f)), strokeColor);
+        GradientDrawable bg = MorpheSettingsHelper.makeRoundedRect(
+                bgColor, dp(density, MorpheSettingsHelper.CARD_CORNER_DP),
+                Math.max(1, Math.round(density * 0.7f)), strokeColor
+        );
         card.setBackground(bg);
         return card;
     }
@@ -495,11 +495,7 @@ public final class LiquidGlassStudio {
 
         Switch sw = new Switch(ctx);
         sw.setChecked(getter.get());
-        sw.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
-        sw.setTrackTintList(new ColorStateList(
-                new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{accent, LiquidGlassEngine.withAlpha(subColor, 0.35f)}
-        ));
+        MorpheSettingsHelper.applySwitchTheme(sw, MorpheSettingsHelper.resolveTheme(ctx));
         sw.setOnCheckedChangeListener((btn, checked) -> {
             setter.set(checked);
             LiquidGlassSettings.saveAll();

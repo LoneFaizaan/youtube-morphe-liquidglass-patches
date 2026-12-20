@@ -253,7 +253,8 @@ public final class LiquidGlassSettings {
     }
 
     /**
-     * Adds one clean row in Morphe's Settings screen that opens the interactive Live Preview Studio.
+     * Adds one clean row inside Navigation -> Navigation bar (right below Morphe's glass navbar
+     * size option) that opens the interactive Live Preview Studio.
      */
     public static void injectPreferences(PreferenceFragment fragment, PreferenceGroup rootGroup) {
         if (fragment == null || !(rootGroup instanceof PreferenceScreen rootScreen)) {
@@ -272,17 +273,29 @@ public final class LiquidGlassSettings {
             if (rootScreen.findPreference(KEY_SCREEN) != null) {
                 return;
             }
+            PreferenceScreen target = MorpheSettingsHelper.findPreferenceScreen(rootScreen, "morphe_navigation_bar_screen");
+            if (target == null) {
+                target = MorpheSettingsHelper.findPreferenceScreen(rootScreen, "morphe_navigation_screen");
+            }
+            if (target == null) {
+                target = rootScreen;
+            }
             Preference entry = new Preference(activity);
             entry.setKey(KEY_SCREEN);
             entry.setTitle("Liquid glass");
             entry.setSummary(buildSummary());
-            entry.setOrder(-99);
             entry.setOnPreferenceClickListener(p -> {
                 LiquidGlassStudio.show(activity, () -> entry.setSummary(buildSummary()));
                 return true;
             });
-            rootScreen.addPreference(entry);
-        } catch (Throwable ignored) {
+            MorpheSettingsHelper.insertAfter(
+                    target, entry,
+                    "morphe_navigation_bar_glass_height",
+                    "morphe_navigation_bar_glass_bottom_margin",
+                    "morphe_navigation_bar_glass"
+            );
+        } catch (Throwable t) {
+            android.util.Log.w("LiquidGlassSettings", "Failed injecting Liquid glass preference", t);
         }
     }
 

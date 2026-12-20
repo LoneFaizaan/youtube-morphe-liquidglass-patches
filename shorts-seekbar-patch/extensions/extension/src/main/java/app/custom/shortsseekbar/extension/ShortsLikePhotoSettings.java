@@ -410,17 +410,29 @@ public final class ShortsLikePhotoSettings {
             if (rootScreen.findPreference(KEY_SCREEN) != null) {
                 return;
             }
+            PreferenceScreen target = MorpheSettingsHelper.findPreferenceScreen(rootScreen, "morphe_shorts_player_screen");
+            if (target == null) {
+                target = MorpheSettingsHelper.findPreferenceScreen(rootScreen, "morphe_shorts_screen");
+            }
+            if (target == null) {
+                target = rootScreen;
+            }
             Preference entry = new Preference(activity);
             entry.setKey(KEY_SCREEN);
             entry.setTitle("Shorts liked heart");
             entry.setSummary(buildSummary(activity));
-            entry.setOrder(-98);
             entry.setOnPreferenceClickListener(p -> {
                 ShortsLikePhotoStudio.show(activity, () -> entry.setSummary(buildSummary(activity)));
                 return true;
             });
-            rootScreen.addPreference(entry);
-        } catch (Throwable ignored) {
+            MorpheSettingsHelper.insertAfterOrFirst(
+                    target, entry,
+                    ShortsSeekbarSettings.KEY_SCREEN,
+                    "morphe_shorts_download_action_button",
+                    "morphe_shorts_clear_screen_button"
+            );
+        } catch (Throwable t) {
+            Log.w(TAG, "Failed injecting Shorts liked heart preference", t);
         }
     }
 

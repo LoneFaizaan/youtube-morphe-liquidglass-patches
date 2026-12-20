@@ -68,9 +68,11 @@ adb install -r youtube-morphe-patched.apk
 
 Open **YouTube → You → Settings (gear) → Morphe**:
 
-- **Shorts seekbar** — drag the seekbar freely from bottom (`0%`) to top (`100%`), tweak side space, or toggle Full-screen Shorts
-- **Liquid glass** — live preview studio for refraction, prism glow, blur, tint, detached Search button, and hold-and-drag lens
-- **Shorts liked heart** — pick any PNG/photo, switch between **Heart fill** and **Original PNG**, resize, or toggle **Fill big heart too**
+- **Navigation → Navigation bar → Liquid glass** (right below *Glass navigation bar size*) — live preview studio for refraction, prism glow, blur, tint, detached Search button, and hold-and-drag lens
+- **Shorts → Shorts player → Shorts seekbar** (right below *Show Download button*) — drag the seekbar freely from bottom (`0%`) to top (`100%`), tweak side space, or toggle Full-screen Shorts
+- **Shorts → Shorts player → Shorts liked heart** (right below *Shorts seekbar*) — pick any PNG/photo, switch between **Heart fill** and **Original PNG**, resize, or toggle **Fill big heart too**
+
+All three preview dialogs follow Morphe's in-app light, dark, and AMOLED theme (`ThemeUtils` / `CustomDialog` styling).
 
 ---
 

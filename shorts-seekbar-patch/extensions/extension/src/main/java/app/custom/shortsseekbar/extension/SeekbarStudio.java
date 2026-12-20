@@ -56,30 +56,30 @@ public final class SeekbarStudio {
         }
         ShortsSeekbarSettings.ensureLoaded(activity);
 
-        boolean uiDark = (activity.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        MorpheSettingsHelper.ThemeColors theme = MorpheSettingsHelper.resolveTheme(activity);
+        boolean uiDark = theme.isDark;
         DisplayMetrics dm = activity.getResources().getDisplayMetrics();
         float density = dm.density;
 
-        int sheetBg = uiDark ? 0xFF121418 : 0xFFF4F6FA;
-        int cardBg = uiDark ? 0xFF1C1F26 : 0xFFFFFFFF;
-        int titleColor = uiDark ? 0xFFF5F7FA : 0xFF12151B;
-        int subColor = uiDark ? 0xFF9EA6B5 : 0xFF5D6675;
-        int accent = 0xFFFF0033;
-        int strokeColor = uiDark ? 0x1AFFFFFF : 0x12000000;
+        int sheetBg = theme.dialogBg;
+        int cardBg = theme.cardBg;
+        int titleColor = theme.titleColor;
+        int subColor = theme.subColor;
+        int accent = theme.accent;
+        int onAccent = theme.onAccent;
+        int strokeColor = theme.strokeColor;
 
         Dialog dialog = new Dialog(activity);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable rootBg = new GradientDrawable();
-        rootBg.setColor(sheetBg);
-        rootBg.setCornerRadius(dp(density, 26));
-        rootBg.setStroke(Math.max(1, Math.round(density)), strokeColor);
-        root.setBackground(rootBg);
-        int outerPad = Math.round(dp(density, 14));
-        root.setPadding(outerPad, Math.round(dp(density, 12)), outerPad, Math.round(dp(density, 12)));
+        root.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                sheetBg, dp(density, MorpheSettingsHelper.DIALOG_CORNER_DP),
+                Math.max(1, Math.round(density * 0.8f)), strokeColor
+        ));
+        int outerPad = Math.round(dp(density, 18));
+        root.setPadding(outerPad, Math.round(dp(density, 16)), outerPad, Math.round(dp(density, 18)));
 
         // Header
         LinearLayout header = new LinearLayout(activity);
@@ -176,11 +176,7 @@ public final class SeekbarStudio {
         edgeRow.addView(edgeTexts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         Switch edgeSw = new Switch(activity);
         edgeSw.setChecked(ShortsSeekbarSettings.edgeToEdgeShorts);
-        edgeSw.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
-        edgeSw.setTrackTintList(new ColorStateList(
-                new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{accent, LiquidGlassEngine.withAlpha(subColor, 0.35f)}
-        ));
+        MorpheSettingsHelper.applySwitchTheme(edgeSw, theme);
         edgeSw.setOnCheckedChangeListener((b, c) -> {
             ShortsSeekbarSettings.edgeToEdgeShorts = c;
             ShortsSeekbarSettings.saveAll();
@@ -219,14 +215,13 @@ public final class SeekbarStudio {
         TextView resetBtn = new TextView(activity);
         resetBtn.setText("Reset");
         resetBtn.setGravity(Gravity.CENTER);
-        resetBtn.setTextColor(titleColor);
+        resetBtn.setTextColor(theme.secondaryText);
         resetBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         resetBtn.setTypeface(Typeface.DEFAULT_BOLD);
         resetBtn.setPadding(0, bp, 0, bp);
-        GradientDrawable rBg = new GradientDrawable();
-        rBg.setColor(uiDark ? 0xFF272B35 : 0xFFE6EAF2);
-        rBg.setCornerRadius(dp(density, 16));
-        resetBtn.setBackground(rBg);
+        resetBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                theme.secondaryBg, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
+        ));
         resetBtn.setOnClickListener(v -> {
             ShortsSeekbarSettings.resetDefaults();
             syncY.run();
@@ -239,14 +234,13 @@ public final class SeekbarStudio {
         TextView doneBtn = new TextView(activity);
         doneBtn.setText("Done");
         doneBtn.setGravity(Gravity.CENTER);
-        doneBtn.setTextColor(Color.WHITE);
+        doneBtn.setTextColor(onAccent);
         doneBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         doneBtn.setTypeface(Typeface.DEFAULT_BOLD);
         doneBtn.setPadding(0, bp, 0, bp);
-        GradientDrawable dBg = new GradientDrawable();
-        dBg.setColor(accent);
-        dBg.setCornerRadius(dp(density, 16));
-        doneBtn.setBackground(dBg);
+        doneBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                accent, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
+        ));
         doneBtn.setOnClickListener(v -> {
             ShortsSeekbarSettings.saveAll();
             ShortsSeekbarPositionPatch.refreshShortsSeekbar();
@@ -268,9 +262,10 @@ public final class SeekbarStudio {
         Window window = dialog.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            window.setLayout(Math.round(dm.widthPixels * 0.94f), Math.round(dm.heightPixels * 0.86f));
+            int width = Math.round(Math.min(dm.widthPixels, dm.heightPixels) * MorpheSettingsHelper.DIALOG_WIDTH_FRACTION);
+            window.setLayout(width, Math.round(dm.heightPixels * 0.86f));
             window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-            window.setDimAmount(0.45f);
+            window.setDimAmount(0.55f);
         }
         dialog.show();
     }
@@ -289,11 +284,10 @@ public final class SeekbarStudio {
     private static LinearLayout makeCard(Context ctx, float density, int bgColor, int strokeColor) {
         LinearLayout card = new LinearLayout(ctx);
         card.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(bgColor);
-        bg.setCornerRadius(dp(density, 20));
-        bg.setStroke(Math.max(1, Math.round(density * 0.8f)), strokeColor);
-        card.setBackground(bg);
+        card.setBackground(MorpheSettingsHelper.makeRoundedRect(
+                bgColor, dp(density, MorpheSettingsHelper.CARD_CORNER_DP),
+                Math.max(1, Math.round(density * 0.7f)), strokeColor
+        ));
         return card;
     }
 
