@@ -4,7 +4,23 @@ One single `.mpp` patch bundle combining **official Morphe Patches `2.6.0`** wit
 
 > No YouTube APKs or signing keys are included in this repo. Bring your own clean YouTube APK.
 
-## Direct Download
+## Add Directly in Morphe Manager (Recommended)
+
+Tap below or paste the repo link — Morphe Manager downloads and updates the bundle automatically (no manual `.mpp` download needed):
+
+- **One-click add:** [Add to Morphe Manager](https://morphe.software/add-source?github=LoneFaizaan/youtube-morphe-liquidglass-patches)
+- **GitHub repo link** (paste in **Morphe Manager → Sources → + → Remote**):
+  ```text
+  https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches
+  ```
+- **Direct metadata JSON URL** (alternative):
+  ```text
+  https://raw.githubusercontent.com/LoneFaizaan/youtube-morphe-liquidglass-patches/main/patches-bundle.json
+  ```
+
+> Disable the separate stock **Morphe Patches** source while patching YouTube with this all-in-one source so patches don't duplicate.
+
+## Direct Download (Manual)
 
 **[Download `morphe-patches-all-in-one-2.6.0.mpp`](https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches/releases/latest/download/morphe-patches-all-in-one-2.6.0.mpp)**
 
