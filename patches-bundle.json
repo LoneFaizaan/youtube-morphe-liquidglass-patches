@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T07:13:20",
-  "description": "## v2.6.0-custom.3 — Liquid Glass\n\n- Renamed the bundle display name in Morphe Manager from `Morphe Patches All-in-One` to **`Liquid Glass`**\n- Updated manifest `Source`, `Author`, and `Website` to point to this repository\n\nBuilt on top of **[MorpheApp/morphe-patches](https://github.com/MorpheApp/morphe-patches)** (`v2.6.0`, `Patcher-Version: 2.9.0`).",
-  "download_url": "https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches/releases/download/v2.6.0-custom.3/morphe-patches-all-in-one-2.6.0.mpp",
+  "created_at": "2026-12-21T07:19:31",
+  "description": "## v2.7.0-custom.1 — Liquid Glass (YouTube 21.50.522 Recommended)\n\n- **Latest YouTube recommended:** Updated base to Morphe `2.7.0-dev.8` and promoted **`21.50.522`** to the recommended (non-experimental) YouTube version (instead of `21.35.448`).\n- **Clean native integration:** Built from PR `#6768` (`7b64d07`), including all review fixes (memory leak cleanups, touch handling, seekbar margin restore, atomic photo saves with EXIF rotation, and big-heart single-fade alpha).\n- **All three custom patches enabled by default:** `Liquid glass`, `Shorts seekbar position`, and `Shorts custom liked heart`.",
+  "download_url": "https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches/releases/download/v2.7.0-custom.1/liquid-glass-2.7.0-custom.1.mpp",
   "signature_download_url": "",
-  "version": "2.6.0-custom.3"
+  "version": "2.7.0-custom.1"
 }

@@ -22,7 +22,7 @@ Tap below or paste the repo link — Morphe Manager downloads and updates the bu
 
 ## Direct Download (Manual)
 
-**[Download `morphe-patches-all-in-one-2.6.0.mpp`](https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches/releases/latest/download/morphe-patches-all-in-one-2.6.0.mpp)**
+**[Download `liquid-glass-2.7.0-custom.1.mpp`](https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches/releases/latest/download/liquid-glass-2.7.0-custom.1.mpp)**
 
 All versions are listed on the [Releases page](https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches/releases).
 

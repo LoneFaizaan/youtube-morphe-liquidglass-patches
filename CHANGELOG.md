@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.7.0-custom.1 (2026-12-21)
+
+- **Recommended YouTube updated to `21.50.522`**: rebuilt on Morphe `2.7.0-dev.8` with `21.50.522` marked non-experimental (so Morphe Manager recommends `21.50.522` instead of `21.35.448`)
+- **Clean native PR `#6768` integration (`7b64d07`)**: includes all review fixes (lifecycle/memory leak cleanups, vertical scroll & release touch guards, seekbar margin restore & eager tracking, atomic photo saves with EXIF orientation & race lock, and big-heart single-fade alpha)
+- **All three custom patches enabled by default**: `Liquid glass`, `Shorts seekbar position`, and `Shorts custom liked heart`
+
 ## v2.6.0-custom.3 (2026-12-21)
 
 - Renamed bundle display name in Morphe Manager from `Morphe Patches All-in-One` to **`Liquid Glass`**
