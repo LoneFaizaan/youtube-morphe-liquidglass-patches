@@ -40,7 +40,7 @@ def find_d8(explicit_d8: str | None) -> str:
     )
 
 
-def merge_mpp(morphe_mpp: str, custom_mpp: str, out_mpp: str, d8_path: str, version: str) -> None:
+def merge_mpp(morphe_mpp: str, custom_mpp: str, out_mpp: str, d8_path: str, version: str, name: str) -> None:
     with tempfile.TemporaryDirectory(prefix="merge_mpp_") as work:
         morphe_dex = os.path.join(work, "morphe.dex")
         custom_dex = os.path.join(work, "custom.dex")
@@ -96,15 +96,15 @@ def merge_mpp(morphe_mpp: str, custom_mpp: str, out_mpp: str, d8_path: str, vers
         ts = int(time.time() * 1000)
         manifest = (
             "Manifest-Version: 1.0\r\n"
-            "Name: Morphe Patches All-in-One\r\n"
+            f"Name: {name}\r\n"
             "Description: Official Morphe 2.6.0 patches bundled with Liquid glass navigation bar, "
             "Shorts seekbar position, and Shorts custom liked heart.\r\n"
             f"Version: {version}\r\n"
             f"Timestamp: {ts}\r\n"
-            "Source: https://github.com/MorpheApp/morphe-patches\r\n"
-            "Author: MorpheApp + Custom\r\n"
+            "Source: https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches\r\n"
+            "Author: LoneFaizaan + MorpheApp\r\n"
             "Contact: na\r\n"
-            "Website: https://morphe.software\r\n"
+            "Website: https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches\r\n"
             "License: GPLv3\r\n"
             "Patcher-Version: 2.9.0\r\n"
             "\r\n"
@@ -154,11 +154,12 @@ def main() -> None:
     parser.add_argument("--custom", required=True, help="Path to custom patches .mpp")
     parser.add_argument("--out", required=True, help="Output path for the merged .mpp")
     parser.add_argument("--d8", default=None, help="Path to Android SDK d8 / d8.bat (auto-detected if omitted)")
-    parser.add_argument("--version", default="2.6.0-custom.1", help="Manifest version string")
+    parser.add_argument("--version", default="2.6.0-custom.3", help="Manifest version string")
+    parser.add_argument("--name", default="Liquid Glass", help="Manifest display name shown in Morphe Manager")
     args = parser.parse_args()
 
     d8_path = find_d8(args.d8)
-    merge_mpp(args.morphe, args.custom, args.out, d8_path, args.version)
+    merge_mpp(args.morphe, args.custom, args.out, d8_path, args.version, args.name)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.6.0-custom.3 (2026-12-21)
+
+- Renamed bundle display name in Morphe Manager from `Morphe Patches All-in-One` to **`Liquid Glass`**
+- Updated manifest `Source`, `Author`, and `Website` to point to this repository
+
 ## v2.6.0-custom.2 (2026-12-20)
 
 - **Native settings placement**:
