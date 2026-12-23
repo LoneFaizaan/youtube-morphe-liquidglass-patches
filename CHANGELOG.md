@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.8.0-custom.1 (2026-12-23)
+
+- **Apple Liquid Glass physics upgrade (rebuilt on Morphe `2.8.0-dev.2` / PR `#6768` `0d85f0a7c`)**:
+  - Upgraded the AGSL shader to NaN-safe **Snell's Law refraction**, **5-tap Cauchy IOR spectral dispersion**, and **Schlick Fresnel reflectance** ($F_0 = 0.04$) for realistic curved-edge catchlights, subtle caustics, and touch-reactive meniscus swell
+  - Applied crystal-clear droplet optics (`0 dp` blur, unified lens mode, aspect-scaled isotropic pull) across the navbar capsule, detached Search orb, idle active tab bubble, miniplayer, menus, and badges, and switched outer shadows to cubic falloff (`10.5 dp`) to eliminate grain in the `9 dp` Search gap
+- **Dual-spring sliding droplet**: velocity-driven horizontal stretch and squash over live icons/labels with smooth snap-to-tab on release
+- **Smooth Shorts video sync behind glass menus**: dedicated blurred `RenderNode` compositing with 3-buffer `PixelCopy` rotation and `8×8` sampled frame checks
+- **Cleaner settings & native Shorts**: locked tuned optical defaults while keeping a **Tint (`0–60%`)** slider for contrast over bright content, and removed the full-screen Shorts toggle to keep native Shorts framing (`21.50.522` recommended; `Liquid glass`, `Shorts seekbar position`, and `Shorts icon style` enabled by default)
+
 ## v2.7.0-custom.1 (2026-12-21)
 
 - **Recommended YouTube updated to `21.50.522`**: rebuilt on Morphe `2.7.0-dev.8` with `21.50.522` marked non-experimental (so Morphe Manager recommends `21.50.522` instead of `21.35.448`)

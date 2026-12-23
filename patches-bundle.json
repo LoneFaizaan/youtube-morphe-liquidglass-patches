@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T07:19:31",
-  "description": "## v2.7.0-custom.1 — Liquid Glass (YouTube 21.50.522 Recommended)\n\n- **Latest YouTube recommended:** Updated base to Morphe `2.7.0-dev.8` and promoted **`21.50.522`** to the recommended (non-experimental) YouTube version (instead of `21.35.448`).\n- **Clean native integration:** Built from PR `#6768` (`7b64d07`), including all review fixes (memory leak cleanups, touch handling, seekbar margin restore, atomic photo saves with EXIF rotation, and big-heart single-fade alpha).\n- **All three custom patches enabled by default:** `Liquid glass`, `Shorts seekbar position`, and `Shorts custom liked heart`.",
-  "download_url": "https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches/releases/download/v2.7.0-custom.1/liquid-glass-2.7.0-custom.1.mpp",
+  "created_at": "2026-12-23T23:59:00",
+  "description": "## v2.8.0-custom.1 — Liquid Glass (YouTube 21.50.522 Recommended)\n\n- **Upgraded Apple Liquid Glass physics (`0d85f0a7c`):** Snell's Law refraction, 5-tap Cauchy IOR dispersion, Schlick Fresnel catchlights/caustics, touch-reactive meniscus swell, crystal-clear droplet optics across the navbar, Search orb, idle tab bubble, miniplayer, menus, and badges, plus clean cubic shadows with zero gap grain.\n- **Dual-spring sliding droplet:** Velocity-driven elastic stretch/squash over live navbar icons/labels and smooth snap-to-tab on release.\n- **Smooth Shorts menu video sync:** Separate blurred `RenderNode` with 3-buffer `PixelCopy` rotation and `8×8` frame checks so Shorts playback stays synced behind open menus.\n- **Cleaner settings & native Shorts:** Locked optical defaults with a **Tint (`0–60%`)** slider for readability over bright backgrounds, and native Shorts behavior preserved (`21.50.522` recommended, custom patches enabled by default).",
+  "download_url": "https://github.com/LoneFaizaan/youtube-morphe-liquidglass-patches/releases/download/v2.8.0-custom.1/liquid-glass-2.8.0-custom.1.mpp",
   "signature_download_url": "",
-  "version": "2.7.0-custom.1"
+  "version": "2.8.0-custom.1"
 }
